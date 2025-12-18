@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Tasks</title>
+
+    <style>
+        body {
+            background: #f1c27d;
+            font-family: Arial, sans-serif;
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .container {
+            width: 80%;
+            margin: auto;
+        }
+
+        button {
+            padding: 12px 20px;
+            font-size: 18px;
+            border: none;
+            background: #7a0dbb;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        button:hover {
+            background: #580a8a;
+        }
+
+        .calc-box {
+            width: 300px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            margin: 20px auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border: 1px solid #999;
+        }
+
+        #result {
+            font-size: 20px;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>JavaScript Tasks</h1>
+
+    <div class="container">
+
+        <!-- Color Change Button -->
+        <button onclick="changeColor()">Click Me</button>
+
+        <!-- Greeting Button -->
+        <button onclick="greet()">Show Greeting</button>
+
+        <!-- Calculator -->
+        <div class="calc-box">
+            <input id="num1" type="number" placeholder="Enter number 1">
+            <input id="num2" type="number" placeholder="Enter number 2">
+
+            <button onclick="calculate()">Add</button>
+
+            <p id="result"></p>
+        </div>
+
+    </div>
+
+    <script>
+        function changeColor() {
+            document.body.style.background = 
+                "#" + Math.floor(Math.random()*16777215).toString(16);
+        }
+
+        function greet() {
+            let hour = new Date().getHours();
+            let msg = "";
+
+            if (hour < 12) msg = "Good Morning!";
+            else if (hour < 18) msg = "Good Afternoon!";
+            else msg = "Good Evening!";
+
+            alert(msg);
+        }
+
+        function calculate() {
+            let a = Number(document.getElementById("num1").value);
+            let b = Number(document.getElementById("num2").value);
+            document.getElementById("result").innerText = "Result = " + (a + b);
+        }
+    </script>
+
+</body>
+</html>

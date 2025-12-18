@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Anusha - Task 1 Webpage</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef2ff;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Navigation Menu */
+        nav {
+            background-color: #4b6ee6;
+            padding: 15px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* Content Box */
+        .box {
+            background: white;
+            width: 80%;
+            margin: 30px auto;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        img {
+            width: 250px;
+            border-radius: 15px;
+            margin-top: 10px;
+            display: block;
+        }
+
+        form {
+            margin-top: 20px;
+        }
+
+        input[type="text"] {
+            padding: 10px;
+            width: 250px;
+            border-radius: 5px;
+            border: 1px solid black;
+        }
+
+        input[type="submit"] {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            background-color: #4b6ee6;
+            color: white;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #2f4cc3;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Projects</a>
+        <a href="#">Contact</a>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="box">
+
+        <h1>Welcome to My Webpage</h1>
+
+        <p>This webpage is created for <b>Task 1</b> of my Web Development Internship at Cognifyz. It includes a heading, paragraph, image, a basic form, and a navigation menu.</p>
+
+        <img src="C:\Users\hp\Downloads\how-it-works4 girl.jpg">
+
+        <form>
+            <label>Enter your name:</label><br><br>
+            <input type="text" placeholder="Type here...">
+            <input type="submit" value="Submit">
+        </form>
+
+    </div>
+
+    <!-- Colorful Footer -->
+    <footer style="
+        background: linear-gradient(90deg, #4a67e6, #7b5be6, #d46be9);
+        padding: 20px;
+        text-align: center;
+        color: white;
+        font-size: 18px;
+        border-top-left-radius: 15px;
+        border-top-right-radius: 15px;
+        margin-top: 50px;
+    ">
+        <p style="margin:0; font-weight:bold;">&copy; 2025 Anusha Vadyala</p>
+        <p style="margin:5px 0 0 0;">Cognifyz Web Development Intern</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Level 2 - Task 2 (Responsive Design)</title>
+
+  <style>
+    /* ---------- Global Styles ---------- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: linear-gradient(135deg, #f8fbff, #e3f2fd);
+      color: #222;
+      min-height: 100vh;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ---------- Navbar ---------- */
+
+    .navbar {
+      background: #1f2937;
+      color: #fff;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 24px;
+    }
+
+    .nav-links li a {
+      color: #e5e7eb;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .nav-links li a:hover {
+      color: #60a5fa;
+    }
+
+    /* Hamburger icon (hidden on desktop) */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      width: 22px;
+      height: 2.5px;
+      background: #fff;
+      border-radius: 999px;
+    }
+
+    /* ---------- Hero Section ---------- */
+
+    .hero {
+      padding: 40px 24px 60px;
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-text h1 {
+      font-size: 2.4rem;
+      margin-bottom: 16px;
+    }
+
+    .hero-text p {
+      font-size: 1rem;
+      color: #4b5563;
+      margin-bottom: 24px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(37, 99, 235, 0.1);
+      color: #2563eb;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .hero-btn {
+      display: inline-block;
+      background: #2563eb;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+    }
+
+    .hero-btn:hover {
+      background: #1d4ed8;
+    }
+
+    .hero-image {
+      background: #eff6ff;
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+      text-align: center;
+    }
+
+    .hero-image img {
+      max-width: 200px;
+      width: 100%;
+      margin-bottom: 12px;
+    }
+
+    .hero-image p {
+      font-size: 0.9rem;
+      color: #4b5563;
+    }
+
+    /* ---------- Features Section ---------- */
+
+    .features {
+      padding: 0 24px 50px;
+    }
+
+    .features-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .features h2 {
+      text-align: center;
+      margin-bottom: 16px;
+      font-size: 1.8rem;
+    }
+
+    .features p.section-subtitle {
+      text-align: center;
+      color: #6b7280;
+      margin-bottom: 32px;
+      font-size: 0.95rem;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 18px 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .feature-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+      color: #4b5563;
+    }
+
+    /* ---------- MEDIA QUERIES (Responsive) ---------- */
+
+    /* When width is below 900px */
+    @media (max-width: 900px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-text {
+        order: 1;
+      }
+
+      .hero-image {
+        order: 2;
+        max-width: 380px;
+        margin: 0 auto;
+      }
+
+      .hero-text h1 {
+        font-size: 2rem;
+      }
+    }
+
+    /* When width is below 768px -> change layout + show hamburger */
+    @media (max-width: 768px) {
+      .nav-links {
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background: #111827;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 12px 24px 16px;
+        gap: 12px;
+        display: none; /* hidden by default on mobile */
+      }
+
+      .nav-links.show {
+        display: flex; /* show when JS adds .show */
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr; /* stack cards */
+      }
+    }
+
+    /* Between 768 and 1024: 2 columns for features */
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">ResponsiveSite</div>
+
+    <!-- Hamburger for mobile -->
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <!-- Navigation links -->
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section id="home" class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <span class="hero-badge">Responsive Design Demo</span>
+        <h1>Beautiful Layout for Every Screen Size</h1>
+        <p>
+          This page is built using HTML and CSS media queries. The layout,
+          text and navigation automatically adjust when viewed on mobile,
+          tablet or desktop devices.
+        </p>
+        <button class="hero-btn">Explore Features</button>
+      </div>
+
+      <div class="hero-image">
+        <img
+          src="https://cdn-icons-png.flaticon.com/512/2920/2920244.png"
+          alt="Responsive Illustration"
+        />
+        <p>
+          Resize the browser window to see how the content reflows and the
+          navigation turns into a hamburger menu.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES SECTION -->
+  <section id="features" class="features">
+    <div class="features-inner">
+      <h2>Responsive Features</h2>
+      <p class="section-subtitle">
+        Below cards are arranged using a responsive grid. They show 3 columns
+        on desktop, 2 on tablet and 1 on mobile.
+      </p>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <p class="feature-title">Mobile-Friendly Navigation</p>
+          <p>
+            On small screens the navigation bar collapses into a hamburger menu.
+            Clicking the icon shows or hides the links.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <p class="feature-title">Flexible Layout</p>
+          <p>
+            The hero section switches from a two-column layout to a single
+            column layout on smaller devices for better readability.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <p class="feature-title">CSS Media Queries</p>
+          <p>
+            Media queries are used at 900px and 768px breakpoints to change the
+            grid, text size and navigation behavior.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIMPLE FOOTER / CONTACT  -->
+  <footer id="contact" style="text-align:center; padding:20px 0; font-size:0.9rem; color:#6b7280;">
+    &copy; 2025 ResponsiveSite · Level 2 Task 2 – Cognifyz Web Development Internship
+  </footer>
+
+  <!-- SMALL JS ONLY FOR MENU TOGGLE -->
+  <script>
+    function toggleMenu() {
+      const nav = document.getElementById("navLinks");
+      nav.classList.toggle("show");
+    }
+  </script>
+</body>
+</html>
